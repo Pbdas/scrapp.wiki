@@ -12,14 +12,15 @@ The basic structure of a TEA file has two mandatory key-value pairs: the tree, a
 ### "tree"
 This key is followed by a single string specifying a single tree in newick syntax. The tree must include edge IDs in curly brackets, for each edge, starting from zero and in post-order from the (virtual) root of the tree.
 
-### "samples"
-This key is followed by a list of sets of annotations (here individually refered to as "sample").
+### "views"
+This is a key-value set of individual views of the tree, where each key specifies the name, and its corresponding value is a `view` on the tree. A `view` is a container holding a collection of per-edge annotation values: the `"annotation":{...}` key-value pair.
 
-Each sample must contain the following key-value pairs:
-* "name": a unique string identifying the sample
-* "annotation": a list containing the per-edge annotations
+As an example (as it is in the example below), a `view` may be the data coming from a metagenomic sample.
 
-Optionally, a sample may include the "type" key-value pair, which can be used to group samples together.
+Each `view` **must** contain an `"annotation":{...}` key-value pair.
+
+Additionally, a `view` may contain the following optional fields:
+* `type`: a string describing the type of the given `view`. (this may be useful for grouping similar views into one)
 
 #### "annotation"
 This list contains the per-edge annotation information objects. This list is not required to be complete; edges of the tree may be absent and the order does not matter.
@@ -36,40 +37,40 @@ This is a mandatory field specifying which version of the TEA format the file us
 
 
 ## Example
-This example shows (in redacted form) how the file may look as produced by SCRAPP. The tree is specified, along with two separate metagenomic samples from which the underlying phylogentic placement information originates. Each sample contains a list of per-edge annotations telling us the results of the species delimitation(s). Here, "count" refers to the infered species count.
+This example shows (in redacted form) how the file may look as produced by SCRAPP. The tree is specified, along with two separate metagenomic views from which the underlying phylogentic placement information originates. Each sample contains a list of per-edge annotations telling us the results of the species delimitation(s). Here, "count" refers to the infered species count.
 
-```
+```js
 {
-  "tree": “((A:0.2{0},B:0.09{1}):0.7{2},C:0.5{3}){4};”,
+  "tree": "((A:0.2{0},B:0.09{1}):0.7{2},C:0.5{3}){4};”,
 
-  "samples": [
-    { "name": "leaf_emerging",
+  "views": {
+    "leaf_emerging": {
       "type": "",
-      "annotation": [
-        { "edge": 0,
+      "annotation": {
+        0:{
           "count_average": 32.1,
           "count_median": 30.0,
           "count_stdev": 14.9,
           "null_score_average": 748.93,
           "null_score_stdev": 2.27e-13,
         },
-        {"edge":1,"species_count": 1, ...},
-        {"edge":4,"species_count": 2, ...},
-      ]
+        1:{"count_average": 1, ...},
+        4:{"count_average": 2, ...},
+      }
     },
-    { "name": "leaf_growth",
+    "leaf_growth": {
       "type": "",
-      "annotation": [
+      "annotation": {
         ...
-      ]
+      }
     }
     ...
-  ],
+  },
 
   "meta": {
     "invocation": "./scrapp.py ..."
   },
-  "version": "0.0.1",
+  "version": "0.1.0",
 }
 
 ```
