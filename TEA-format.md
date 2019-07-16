@@ -23,11 +23,11 @@ Additionally, a `view` may contain the following optional fields:
 * `type`: a string describing the type of the given `view`. (this may be useful for grouping similar views into one)
 
 #### "annotation"
-This list contains the per-edge annotation information objects. This list is not required to be complete; edges of the tree may be absent and the order does not matter.
+This object contains the per-edge annotation information objects. This object is not required to be complete; edges of the tree may be absent and the order does not matter.
 
-Each per-edge object must have a "edge"-field specifying the edge of the tree this annotation refers to.
+Each per-edge object is indexed by the number of the edge this annotation refers to.
 
-Any other fields are completely free for the user to choose.
+The fields and structure within an annotation object is completely free for the user to decide.
 
 ### "meta"
 This is an optional (but highly reccomended) field intended to contain information about the origin of the file. As such it contains a "invocation" field specifying the command line invocation that produced the file.
@@ -35,11 +35,10 @@ This is an optional (but highly reccomended) field intended to contain informati
 ### "version"
 This is a mandatory field specifying which version of the TEA format the file uses.
 
-
 ## Example
 This example shows (in redacted form) how the file may look as produced by SCRAPP. The tree is specified, along with two separate metagenomic views from which the underlying phylogentic placement information originates. Each sample contains a list of per-edge annotations telling us the results of the species delimitation(s). Here, "count" refers to the infered species count.
 
-```js
+```python
 {
   "tree": "((A:0.2{0},B:0.09{1}):0.7{2},C:0.5{3}){4};”,
 
