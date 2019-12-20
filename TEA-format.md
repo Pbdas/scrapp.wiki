@@ -1,8 +1,8 @@
 # The TEA file format
 SCRAPP produces output in the Tree Edge Annotation (TEA) format. The following page defines this format in detail.
 
-## Intension
-The TEA file format aims to provide the possibility to simply and succinctly assign an aritrary number of human and machine readable values to edges in a given tree.
+## Intention
+The TEA file format aims to provide the possibility to simply and succinctly assign an arbitrary number of human and machine readable values to edges in a given tree.
 
 ## Description
 TEA uses the JSON syntax.
@@ -10,7 +10,7 @@ TEA uses the JSON syntax.
 The basic structure of a TEA file has two mandatory key-value pairs: the tree, and the list of per-edge annotations which themself are nested within a list of samples. This allows the user to specify multiple separate annotations for one tree in a single file.
 
 ### "tree"
-This key is followed by a single string specifying a single tree in newick syntax. The tree must include edge IDs in curly brackets, for each edge, starting from zero and in post-order from the (virtual) root of the tree.
+This key is followed by a single string specifying a single tree in NEWICK syntax. The tree must include edge IDs in curly brackets, for each edge, starting from zero and in post-order from the (virtual) root of the tree.
 
 ### "views"
 This is a key-value set of individual views of the tree, where each key specifies the name, and its corresponding value is a `view` on the tree. A `view` is a container holding a collection of per-edge annotation values: the `"annotation":{...}` key-value pair.
@@ -30,13 +30,13 @@ Each per-edge object is indexed by the number of the edge this annotation refers
 The fields and structure within an annotation object is completely free for the user to decide.
 
 ### "meta"
-This is an optional (but highly reccomended) field intended to contain information about the origin of the file. As such it contains a "invocation" field specifying the command line invocation that produced the file.
+This is an optional (but highly recommended) field intended to contain information about the origin of the file. As such it contains a "invocation" field specifying the command line invocation that produced the file.
 
 ### "version"
 This is a mandatory field specifying which version of the TEA format the file uses.
 
 ## Example
-This example shows (in redacted form) how the file may look as produced by SCRAPP. The tree is specified, along with two separate metagenomic views from which the underlying phylogentic placement information originates. Each sample contains a list of per-edge annotations telling us the results of the species delimitation(s). Here, "count" refers to the infered species count.
+This example shows (in redacted form) how the file may look as produced by SCRAPP. The tree is specified, along with two separate metagenomic views from which the underlying phylogenetic placement information originates. Each sample contains a list of per-edge annotations telling us the results of the species delimitation(s). Here, "count" refers to the inferred species count.
 
 ```python
 {
