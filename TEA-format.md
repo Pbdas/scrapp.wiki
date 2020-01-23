@@ -10,7 +10,13 @@ TEA uses the JSON syntax.
 The basic structure of a TEA file has two mandatory key-value pairs: the tree, and the list of per-edge annotations which themself are nested within a list of samples. This allows the user to specify multiple separate annotations for one tree in a single file.
 
 ### "tree"
-This key is followed by a single string specifying a single tree in NEWICK syntax. The tree must include edge IDs in curly brackets, for each edge, starting from zero and in post-order from the (virtual) root of the tree.
+This key is followed by a single string specifying a single tree in
+NEWICK syntax. The tree must include edge IDs in curly brackets, for
+each edge.
+The edge ID numbering starts from zero and enumerates the edges in post-order from the (virtual) root
+of the tree.
+If the tree is unrooted, the virtual root is set as the top level trifurcation.
+We define the order of the post-order traversal as leftmost-subtree first, from the perspective of the NEWICK string. 
 
 ### "views"
 This is a key-value set of individual views of the tree, where each key specifies the name, and its corresponding value is a `view` on the tree. A `view` is a container holding a collection of per-edge annotation values: the `"annotation":{...}` key-value pair.
