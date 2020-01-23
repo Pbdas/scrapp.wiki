@@ -15,7 +15,8 @@ This key is followed by a single string specifying a single tree in NEWICK synta
 ### "views"
 This is a key-value set of individual views of the tree, where each key specifies the name, and its corresponding value is a `view` on the tree. A `view` is a container holding a collection of per-edge annotation values: the `"annotation":{...}` key-value pair.
 
-As an example (as it is in the example below), a `view` may be the data coming from a metagenomic sample.
+As an example (as it is in the example below), a `view` may be
+the species count data from the phylogenetic placement of a metagenomic sample.
 
 Each `view` **must** contain an `"annotation":{...}` key-value pair.
 
@@ -23,7 +24,7 @@ Additionally, a `view` may contain the following optional fields:
 * `type`: a string describing the type of the given `view`. (this may be useful for grouping similar views into one)
 
 #### "annotation"
-This object contains the per-edge annotation information objects. This object is not required to be complete; edges of the tree may be absent and the order does not matter.
+This object contains the per-edge annotation information objects. This object is not required to be complete; edges of the tree may be absent and the order within this collection does not matter.
 
 Each per-edge object is indexed by the number of the edge this annotation refers to.
 
